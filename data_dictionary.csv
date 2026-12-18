@@ -1,0 +1,27 @@
+column,meaning,type,unit,allowed range,missing-value handling
+order_id,"Order number (simulated, anonymous)",text,-,"KSP-100000 … KSP-999999, unique",none
+order_date,Day the order was placed,date,YYYY-MM-DD,2026-01-01 … 2026-06-30,none
+month,Month of the order,category,YYYY-MM,2026-01 … 2026-06,none
+seller_id,Anonymous seller code,category,-,S0001 … S0160,none
+seller_city,City of the seller's warehouse,category,-,8 Kazakh cities,none
+buyer_city,City of the buyer,category,-,8 Kazakh cities,none
+category,Product category of the seller,category,-,8 groups (see data note),none
+commission_pct,"Kaspi commission for the category, incl. VAT",numeric,%,"7.3, 12.5, 15.5",none
+price_kzt,Order price paid by the buyer,numeric,KZT,"10 … 5,000,000 (Kaspi limit)",row removed if outside
+price_band,Price band used for grouping,category,KZT,<1k … 50k+ (11 bands),none
+cogs_kzt,Seller's cost of goods for the order,numeric,KZT,0 < cogs ≤ price × 1,tiyn typos ÷100
+weight_kg,Parcel weight,numeric,kg,0.05 … 120,category median
+weight_imputed,True if weight was missing and filled,boolean,-,True / False,none
+delivery_type,Kaspi Delivery type,category,-,"city, kazakhstan, express",none
+delivery_fee_kzt,Seller's delivery fee on the 2026 tariff = public tariff (from 1 Jan 2026) + 16% VAT,numeric,KZT,"56.84 … 13,918.84",recomputed from tariff
+fee_recomputed,True if fee was missing in export and recomputed,boolean,-,True / False,none
+commission_kzt,Commission in tenge = price × commission_pct,numeric,KZT,≥ 0,none
+profit_kzt,"price − cogs − commission − delivery fee 2026 (before tax, ads)",numeric,KZT,any,none
+margin_pct,"TARGET H0 #1, #3: profit / price × 100 (2026 tariff)",numeric,%,-100 … 100,none
+delivery_share_pct,Delivery fee as % of price,numeric,%,0 … 100,none
+loss_making,TARGET H0 #2: profit below zero,boolean,-,True / False,none
+delivery_fee_2025_kzt,Scenario: fee for the same order on the 2025 tariff (from 3 Feb 2025) + 12% VAT,numeric,KZT,"0 … 7,278.88","computed from tariff, no missing"
+fee_change_kzt,delivery_fee_kzt − delivery_fee_2025_kzt,numeric,KZT,any (mostly ≥ 0),none
+profit_2025_kzt,Scenario: price − cogs − commission − delivery_fee_2025_kzt,numeric,KZT,any,none
+margin_2025_pct,Scenario: profit_2025_kzt / price × 100,numeric,%,-100 … 100,none
+margin_change_pp,margin_pct − margin_2025_pct: effect of the tariff change on margin,numeric,percentage points,≤ 0 in almost all rows,none
